@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Email Extractor",
+  "version": "1.0.0",
+  "description": "Extracts email addresses from LinkedIn post comments.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LinkedIn Email Extractor"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/posts/*",
+        "https://www.linkedin.com/feed/update/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
